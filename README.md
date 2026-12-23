@@ -1,5 +1,7 @@
 # J8SLAY
 
+**Live site: [j8slay.org](https://j8slay.org)**
+
 A React + Vite site with an interactive celestial wheel, random destination selection, and Music, Dreams, Archive, Lore, Live, and About panels. The interface adapts to mobile and supports keyboard navigation and reduced motion.
 
 ## Development
@@ -8,7 +10,7 @@ Install dependencies with `npm install`, then use `npm run dev`. The app entry p
 
 ## Deployment
 
-Netlify uses the build command and `dist` publish directory defined in `netlify.toml`. The site runs independently of Figma.
+Netlify uses the build command and `dist` publish directory defined in `netlify.toml`, and publishes the `main` branch to [j8slay.org](https://j8slay.org). The site runs independently of Figma.
 
 ## Content
 
