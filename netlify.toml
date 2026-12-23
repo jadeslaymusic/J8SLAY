@@ -3,6 +3,12 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/bookwithme"
+  to = "https://j8slay-booking.netlify.app/"
+  status = 302
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
