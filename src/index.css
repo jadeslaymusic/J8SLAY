@@ -1790,12 +1790,12 @@ button:disabled { cursor: wait; }
 .songs-views button[aria-pressed='true'] { background: #a4ff39; border-color: #a4ff39; color: #050a2a; }
 .songs-page h2 { margin: 56px 0 -12px; font-size: 32px; }
 .song-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 56px 28px; margin: 48px 0 0; padding: 0; list-style: none; }
-.song-grid li { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.song-grid li:nth-child(even) { translate: 0 36px; }
+.song-grid > li { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.song-grid > li:nth-child(even) { translate: 0 36px; }
 .song-grid a { display: flex; flex-direction: column; align-items: center; width: 100%; }
 .song-grid .planet { width: 84%; margin-bottom: 20px; animation: body-float 6s ease-in-out infinite; }
-.song-grid li:nth-child(3n + 2) .planet { width: 70%; animation-delay: -2s; }
-.song-grid li:nth-child(5n + 3) .planet { width: 94%; animation-delay: -4s; }
+.song-grid > li:nth-child(3n + 2) .planet { width: 70%; animation-delay: -2s; }
+.song-grid > li:nth-child(5n + 3) .planet { width: 94%; animation-delay: -4s; }
 .song-grid a:hover .planet, .song-grid a:focus-visible .planet { scale: 1.06; }
 .song-grid a:hover strong { color: #a4ff39; }
 .song-grid strong { font-size: 17px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
@@ -1826,7 +1826,7 @@ button:disabled { cursor: wait; }
 @media (max-width: 720px) {
   .songs-page h1 { margin-top: 24px; }
   .song-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; }
-  .song-grid li:nth-child(even) { translate: 0 28px; }
+  .song-grid > li:nth-child(even) { translate: 0 28px; }
   .song-world { padding: 6%; }
   .song-grid strong { font-size: 15px; }
   .song-page { grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
