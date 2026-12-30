@@ -2,6 +2,9 @@
 
 **Live site: [j8slay.org](https://j8slay.org)**
 
+- Songs: [j8slay.org/songs](https://j8slay.org/songs)
+- Bookings: [j8slay.org/bookwithme](https://j8slay.org/bookwithme)
+
 A React + Vite site with an interactive celestial wheel, random destination selection, and Music, Dreams, Archive, Lore, Live, and About panels. The interface adapts to mobile and supports keyboard navigation and reduced motion.
 
 ## Development
