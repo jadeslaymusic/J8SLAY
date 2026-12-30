@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import Songs from './Songs';
+import { songs } from './songs';
 
 const planets = [
-  { name: 'Music', label: 'SOUND SIGNALS', color: '#e8bb76', glyph: '♫', title: 'Songs in orbit.', text: 'A home for J8SLAY recordings, demos, and late-night experiments.', note: 'No recordings have landed here yet. Come back for the next transmission.' },
+  { name: 'Music', label: 'SOUND SIGNALS', color: '#e8bb76', glyph: '♫', title: 'Songs in orbit.', text: 'A home for J8SLAY recordings, demos, and late-night experiments.', note: `${songs.length} songs have landed.`, link: '/songs' },
   { name: 'Dreams', label: 'AFTER HOURS', color: '#a8b8e8', glyph: '☾', title: 'On the other side.', text: 'For the ideas that arrive somewhere between sleeping and waking.', note: 'The dream archive is quiet for now.' },
   { name: 'Archive', label: 'PAST TRANSMISSIONS', color: '#d4a3b8', glyph: '✧', title: 'Little time capsules.', text: 'A space for monthly zines, notes, and things worth keeping.', note: 'The first archive entry is still on its way.' },
   { name: 'Lore', label: 'THE INNER WORLD', color: '#bad28b', glyph: '⊹', title: 'Welcome to my orbit.', text: 'J8SLAY is a little universe for music, dreams, and the things in between. Follow a planet, take a chance on the wheel, and stay a while.', note: 'Every little universe starts somewhere. This one starts here.' },
@@ -10,6 +12,21 @@ const planets = [
 ];
 
 export default function App() {
+  const [path, setPath] = useState(window.location.pathname);
+  useEffect(() => {
+    const sync = () => setPath(window.location.pathname);
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
+  function go(to: string) {
+    window.history.pushState(null, '', to);
+    setPath(to);
+    window.scrollTo(0, 0);
+  }
+  return /^\/songs(\/|$)/.test(path) ? <Songs path={path} go={go} /> : <Universe go={go} />;
+}
+
+function Universe({ go }: { go: (to: string) => void }) {
   const [active, setActive] = useState<number | null>(null);
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
@@ -49,7 +66,7 @@ export default function App() {
     </main>
     <footer className="universe-footer"><span>J8SLAY · A SMALL CORNER OF THE COSMOS</span><span>MADE OF SOUND & STARDUST <span className="footer-star">✳</span></span></footer>
     <dialog ref={dialog} className="signal-dialog" aria-labelledby="signal-title" onClose={() => setActive(null)} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-      {active !== null && <><button autoFocus className="dialog-close" onClick={() => dialog.current?.close()} aria-label="Close and return to the universe">↙ BACK TO ORBIT <span>×</span></button><p className="eyebrow">{planets[active].label}</p><div className="panel-glyph" aria-hidden="true" style={{ color: planets[active].color }}>{planets[active].glyph}</div><h2 id="signal-title">{planets[active].title}</h2><p>{planets[active].text}</p><div className="transmission-note"><span className="signal-dot" />{planets[active].note}</div><button className="next-orbit" onClick={() => setActive((active + 1) % planets.length)}>EXPLORE {planets[(active + 1) % planets.length].name.toUpperCase()} ↗</button></>}
+      {active !== null && <><button autoFocus className="dialog-close" onClick={() => dialog.current?.close()} aria-label="Close and return to the universe">↙ BACK TO ORBIT <span>×</span></button><p className="eyebrow">{planets[active].label}</p><div className="panel-glyph" aria-hidden="true" style={{ color: planets[active].color }}>{planets[active].glyph}</div><h2 id="signal-title">{planets[active].title}</h2><p>{planets[active].text}</p><div className="transmission-note"><span className="signal-dot" />{planets[active].note}</div>{planets[active].link && <a className="next-orbit panel-link" href={planets[active].link} onClick={event => { if (event.metaKey || event.ctrlKey) return; event.preventDefault(); go(planets[active].link!); }}>LISTEN TO THE SONGS ↗</a>}<button className="next-orbit" onClick={() => setActive((active + 1) % planets.length)}>EXPLORE {planets[(active + 1) % planets.length].name.toUpperCase()} ↗</button></>}
     </dialog>
   </div>;
 }
