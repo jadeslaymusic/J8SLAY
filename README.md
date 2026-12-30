@@ -12,4 +12,4 @@ Netlify uses the build command and `dist` publish directory defined in `netlify.
 
 ## Content
 
-No audio recordings, photographs, zines, or confirmed event dates were included in the repository. The corresponding panels display empty states. Replace those states in `src/App.tsx` with real content as it becomes available. The wheel currently selects a section to explore; it does not play audio.
+Songs live in `src/songs.ts`, with covers in `public/covers`. They show at `/songs` and `/songs/<slug>`, and play through BandLab's embedded player. No zines or confirmed event dates are included in the repository. The corresponding panels display empty states. Replace those states in `src/App.tsx` with real content as it becomes available. The wheel currently selects a section to explore; it does not play audio.
