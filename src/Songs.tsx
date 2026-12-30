@@ -22,6 +22,13 @@ function groupsFor(view: View): { name: string; items: Song[] }[] {
   return [...groups, { name: 'Still drifting', items: songs.filter(song => valuesOf(song).length === 0) }].filter(group => group.items.length > 0);
 }
 
+// The cover, shaded into a sphere. A ring marks the songs tagged Saturn.
+function Planet({ song, large }: { song: Song; large?: boolean }) {
+  return <span className={`planet ${song.planets.includes('Saturn') || song.planetText?.includes('Saturn') && !song.planetText.includes('maybe') ? 'is-ringed' : ''}`} style={{ '--song-tint': song.color ? swatches[song.color] : '#8f9be0' } as CSSProperties}>
+    <img src={`/covers/${song.slug}.jpg`} width="800" height="800" loading={large ? 'eager' : 'lazy'} alt={large ? `Cover for ${song.title}` : ''} />
+  </span>;
+}
+
 function Tags({ song }: { song: Song }) {
   const tags = tagsFor(song);
   if (!tags.length && !song.color) return null;
@@ -59,8 +66,8 @@ export default function Songs({ path, go }: { path: string; go: (to: string) => 
       {slug ? <a {...link('/songs')}>All songs</a> : <a {...link('/')}>Back to the universe</a>}
     </header>
     {song
-      ? <main id="songs" className="song-page" key={song.slug} style={{ '--song-tint': song.color ? swatches[song.color] : '#7986b2' } as CSSProperties}>
-          <img className="song-cover" src={`/covers/${song.slug}.jpg`} width="800" height="800" alt={`Cover for ${song.title}`} />
+      ? <main id="songs" className="song-page" key={song.slug}>
+          <div className="song-world"><Planet song={song} large /></div>
           <div className="song-detail">
             <h1>{song.title}</h1>
             <p className="song-date">{song.date}</p>
@@ -77,12 +84,12 @@ export default function Songs({ path, go }: { path: string; go: (to: string) => 
         </main>
       : <main id="songs" className="songs-page">
           <h1>Songs in orbit.</h1>
-          <p className="songs-lede">{slug ? 'That song isn’t here. These are.' : `${songs.length} raw recordings, 2024 to 2026. Pick a cover to listen.`}</p>
+          <p className="songs-lede">{slug ? 'That song isn’t here. These are.' : `${songs.length} raw recordings, 2024 to 2026. Pick a planet to listen.`}</p>
           <div className="songs-views" role="group" aria-label="Arrange songs by">{views.map(item => <button key={item} aria-pressed={view === item} onClick={() => setView(item)}>{item}</button>)}</div>
           {groupsFor(view).map(group => <section key={group.name || 'all'}>
             {group.name && <h2>{group.name}</h2>}
             <ol className="song-grid">{group.items.map(item => <li key={item.slug}><a {...link(`/songs/${item.slug}`)}>
-              <img src={`/covers/${item.slug}.jpg`} width="800" height="800" loading="lazy" alt="" />
+              <Planet song={item} />
               <strong>{item.title}</strong>
             </a><Tags song={item} /></li>)}</ol>
           </section>)}
