@@ -1854,3 +1854,12 @@ button:disabled { cursor: wait; }
 .playlist-grid a:hover strong{color:#a4ff39}
 .playlist-credit{color:#c0c6dc;margin:56px 0 0;font-size:15px}
 .songs-shell .playlist-credit a{text-underline-offset:4px;text-decoration:underline}
+.playlist-folder{display:block;width:100%;padding:0;color:inherit;font:inherit;text-align:left;background:none;border:0;cursor:pointer}
+.playlist-folder strong{display:block}
+.playlist-folder small{display:block;margin-top:4px;color:#bbc3da;font-size:13px}
+.playlist-folder:hover strong{color:#a4ff39}
+.playlist-folder:focus-visible,.playlist-path button:focus-visible{outline:2px solid #a4ff39;outline-offset:3px}
+.playlist-path{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.playlist-path button{min-height:40px;padding:0 14px;color:inherit;font:inherit;font-size:14px;background:#0d1435;border:1px solid #7986b2;cursor:pointer}
+.playlist-path button[aria-current]{border-color:#a4ff39}
+.playlist-path + .playlist-grid{margin-top:24px}
