@@ -2,9 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=c8563a4f-3d0b-4589-a00e-99805649d57b
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Network with me — Jade Slay</title>
 <style>
@@ -50,9 +47,7 @@ button:disabled{opacity:.6}
 <a class="brand" href="/" aria-label="Jade Slay, go to j8slay.org"><img src="/favicon.svg" alt="">JADE SLAY</a>
 <header><h1>Network with me</h1><nav class="find" aria-label="Find me"><a href="https://www.youtube.com/channel/UC93ref9rCuViMHB2CkOBriQ" target="_blank" rel="noreferrer">YouTube</a><a href="/songs">My songs</a></nav><p>Book DJ Raunchy Cabeara, the California Sun Bearer · $1 a minute · Sending this is an inquiry, not a charge</p></header>
 <div class="count" id="count" aria-live="polite"></div>
-<form id="f" name="booking-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-<input type="hidden" name="form-name" value="booking-request">
-<input type="hidden" name="subject" value="New booking inquiry from j8slay.net">
+<form id="f" name="booking-request" method="POST" action="/api/booking" novalidate>
 <input type="hidden" name="set_length_minutes" id="len">
 <p class="hp"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <div class="card" id="card">
@@ -111,7 +106,7 @@ if (i < steps.length-1) { i++; show(); steps[i].querySelector('h2').focus(); ret
 $('len').value = minutes();
 $('next').disabled = true;
 try {
-const r = await fetch('/bookwithme/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData($('f'))).toString()});
+const r = await fetch('/api/booking', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData($('f'))).toString()});
 if (!r.ok) throw 0;
 } catch { $('next').disabled = false; return $('err').textContent = 'Could not send. Please try again.'; }
 $('card').hidden = true; $('count').textContent = ''; $('done').hidden = false;
