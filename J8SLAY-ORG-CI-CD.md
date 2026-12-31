@@ -102,3 +102,8 @@ Netlify stays on until step 4 passes, so the site does not go down.
 
 - `store.html` + `src/store.ts`: tick a box and the item drops into a basket that follows the cursor. Items are placeholders; there is no checkout.
 - Preview on the pull request only. Pointing j8slay.store at it is not done.
+
+## j8slay.net: "Network with me" (Dec 30, 2026)
+
+- j8slay.net is the bookings page. It uses `public/bookwithme/index.html`, now headed "Network with me", with links to YouTube and the songs page.
+- Still to do: point j8slay.net at it, add streaming platform links, and make the form send on Cloudflare (it still relies on Netlify).
