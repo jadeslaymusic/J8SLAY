@@ -110,8 +110,18 @@ button {
   color: rgba(232, 238, 255, 0.58);
 }
 
-.about-link {
+.nav-right {
   justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px 22px;
+}
+
+.nav-right a {
+  color: inherit;
+  text-underline-offset: 4px;
 }
 
 .home {

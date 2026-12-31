@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import playlists from './playlists.json';
+import playlists from '../public/playlists.json';
 
 export default function Playlists({ go }: { go: (to: string) => void }) {
   const [query, setQuery] = useState('');
