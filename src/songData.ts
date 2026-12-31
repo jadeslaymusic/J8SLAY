@@ -15,6 +15,7 @@ export type Song = {
 };
 
 // Tags are Jade's own. Leave a field out when she has not assigned it.
+// Dec 30, 2026: at her request, the five color-only songs got the planet traditionally matched to that color.
 export const songs: Song[] = [
   {
     "number": 1,
@@ -156,7 +157,7 @@ export const songs: Song[] = [
     "slug": "do-you-see-now",
     "title": "Do you see now?",
     "date": "March 31, 2024",
-    "planets": [],
+    "planets": ["Venus"],
     "color": "Green",
     "embed": "e8444033-b0ef-ee11-aaf0-000d3aa5105b",
     "bandlab": "https://www.bandlab.com/songs/e6444033-b0ef-ee11-aaf0-000d3aa5105b"
@@ -166,7 +167,7 @@ export const songs: Song[] = [
     "slug": "go-to-bed",
     "title": "Go to bed",
     "date": "April 2, 2024",
-    "planets": [],
+    "planets": ["Moon"],
     "color": "Blue",
     "embed": "ebcb1b58-57f1-ee11-aaf0-000d3aa5105b",
     "bandlab": "https://www.bandlab.com/songs/eacb1b58-57f1-ee11-aaf0-000d3aa5105b"
@@ -176,7 +177,7 @@ export const songs: Song[] = [
     "slug": "lifetime",
     "title": "Lifetime",
     "date": "April 5, 2024",
-    "planets": [],
+    "planets": ["Jupiter"],
     "color": "Purple",
     "caption": "My mommy said I needed to sing like a princess if I wanted princess treatment",
     "embed": "12816291-2ef3-ee11-aaf0-000d3aa5105b",
@@ -187,7 +188,7 @@ export const songs: Song[] = [
     "slug": "gold-light",
     "title": "Gold light",
     "date": "April 6, 2024",
-    "planets": [],
+    "planets": ["Sun"],
     "color": "Orange",
     "caption": "First time incorporating Phrygian scales",
     "embed": "75c71819-5ef4-ee11-aaf0-000d3aa5105b",
@@ -198,7 +199,7 @@ export const songs: Song[] = [
     "slug": "take-me-home",
     "title": "Take me home",
     "date": "April 10, 2024",
-    "planets": [],
+    "planets": ["Mars"],
     "color": "Red",
     "caption": "Improvised version of a country beat",
     "embed": "f964bbb4-0df7-ee11-aaf0-000d3aa5105b",
