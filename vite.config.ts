@@ -5,6 +5,10 @@ import path from 'node:path';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: { rollupOptions: { input: {
+    main: path.resolve(import.meta.dirname, 'index.html'),
+    store: path.resolve(import.meta.dirname, 'store.html'),
+  } } },
   resolve: { alias: { '@': path.resolve(import.meta.dirname, './src') } },
   server: { host: '0.0.0.0', port: Number(process.env.PORT || 8443) },
 });

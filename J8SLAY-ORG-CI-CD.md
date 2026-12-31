@@ -97,3 +97,8 @@ Netlify stays on until step 4 passes, so the site does not go down.
 | 2026-12-30 | Added the GitHub workflow for Cloudflare Pages and listed what is built so far | |
 | 2026-12-30 | Combined the non-private parts of two Claude project summaries | |
 | 2026-12-30 | Added both Cloudflare secrets, tested them with a preview, listed the Netlify exit steps | |
+
+## .store first draft (Dec 30, 2026)
+
+- `store.html` + `src/store.ts`: tick a box and the item drops into a basket that follows the cursor. Items are placeholders; there is no checkout.
+- Preview on the pull request only. Pointing j8slay.store at it is not done.
