@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Songs from './Songs';
-import { songs } from './songs';
+import { songs } from './songData';
 
 const planets = [
   { name: 'Music', label: 'SOUND SIGNALS', color: '#e8bb76', glyph: '♫', title: 'Songs in orbit.', text: 'A home for J8SLAY recordings, demos, and late-night experiments.', note: `${songs.length} songs have landed.`, link: '/songs' },

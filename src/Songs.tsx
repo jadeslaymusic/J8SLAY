@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent } from 'react';
-import { songs, type Song } from './songs';
+import { songs, type Song } from './songData';
 
 const swatches: Record<string, string> = { Green: '#7fd98a', Blue: '#6f9cff', Purple: '#b48cff', Orange: '#ffa04d', Red: '#ff6b6b', Yellow: '#ffe066', Pink: '#ff7fc9' };
 const planetOrder = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
