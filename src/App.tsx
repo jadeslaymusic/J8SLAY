@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import Songs from './Songs';
 import Home from './Home';
+
+const Playlists = lazy(() => import('./Playlists'));
 
 export default function App() {
   const [path, setPath] = useState(window.location.pathname);
@@ -13,6 +15,9 @@ export default function App() {
     window.history.pushState(null, '', to);
     setPath(to);
     window.scrollTo(0, 0);
+  }
+  if (/^\/playlists\/?$/.test(path)) {
+    return <Suspense fallback={<div className="site-shell songs-shell" />}><Playlists go={go} /></Suspense>;
   }
   return /^\/songs(\/|$)/.test(path) ? <Songs path={path} go={go} /> : <Home />;
 }
