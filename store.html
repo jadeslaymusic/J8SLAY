@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" />
+    <meta name="theme-color" content="#d9c3a3" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap" />
+    <title>J8SLAY — store</title>
+  </head>
+  <body>
+    <main>
+      <h1>the J8SLAY store</h1>
+      <p>Tick what you want and it drops into your basket. Nothing is charged here.</p>
+      <form id="shelf">
+        <label><input type="checkbox" value="Art print" /> <span>Art print</span> <small>coming soon</small></label>
+        <label><input type="checkbox" value="Original artwork" /> <span>Original artwork</span> <small>coming soon</small></label>
+        <label><input type="checkbox" value="Wearable piece" /> <span>Wearable piece</span> <small>coming soon</small></label>
+      </form>
+      <p><a href="/bookwithme/">Send a booking request</a></p>
+      <aside id="basket" aria-live="polite"><span id="count">0</span><ul id="inside"></ul></aside>
+    </main>
+    <script type="module" src="/src/store.ts"></script>
+  </body>
+</html>
