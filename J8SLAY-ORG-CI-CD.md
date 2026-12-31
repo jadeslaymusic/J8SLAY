@@ -46,10 +46,8 @@ If the code check or build fails, nothing is uploaded.
 
 ## Next steps
 
-- [ ] **Add two secrets** in GitHub under [Settings > Secrets and variables > Actions](https://github.com/jadeslaymusic/J8SLAY/settings/secrets/actions). Never put them in a file, a chat or a pull request.
-  - `CLOUDFLARE_API_TOKEN`: a Cloudflare custom token with one permission, Account > Cloudflare Pages > Edit.
-  - `CLOUDFLARE_ACCOUNT_ID`: shown in the Cloudflare dashboard on the j8slay.org overview page, under API.
-  - Cloudflare's own steps: [Use Direct Upload with continuous integration](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
+- [x] **Add two secrets** in GitHub: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Done December 30. Never put their values in a file, a chat or a pull request.
+- [x] **Test the key with a pull request.** Done December 30: pull request 7 built and uploaded a preview to Cloudflare.
 - [ ] **Bring the `j8slay-site` code into GitHub** in its own pull request. The repository is public, so check it for keys and private information first.
 - [ ] **Check that the Cloudflare project's production branch is `main`.** If it isn't, merges only make previews.
 - [ ] **Finish the nameserver switch** from Squarespace to Cloudflare. DNS can take up to 2 days.
@@ -65,6 +63,16 @@ If the code check or build fails, nothing is uploaded.
 - [ ] **Usability:** finish the checklist below in your own words.
 
 Solved: the December 30 songs merge did not publish because the Netlify account had run out of credits.
+
+## Getting off Netlify (in this order)
+
+1. Bring the `j8slay-site` code into GitHub.
+2. Merge to `main` and check that Cloudflare publishes it.
+3. Point j8slay.org at the Cloudflare project and switch the nameservers.
+4. Check that j8slay.org shows the Cloudflare site and the booking form saves.
+5. Remove `netlify.toml` and disconnect this repository from the Netlify project `j8slay`.
+
+Netlify stays on until step 4 passes, so the site does not go down.
 
 ## Possibly out of date
 
@@ -88,3 +96,14 @@ Solved: the December 30 songs merge did not publish because the Netlify account 
 | 2026-12-30 | Wrote down the current CI/CD state | |
 | 2026-12-30 | Added the GitHub workflow for Cloudflare Pages and listed what is built so far | |
 | 2026-12-30 | Combined the non-private parts of two Claude project summaries | |
+| 2026-12-30 | Added both Cloudflare secrets, tested them with a preview, listed the Netlify exit steps | |
+
+## .store first draft (Dec 30, 2026)
+
+- `store.html` + `src/store.ts`: tick a box and the item drops into a basket that follows the cursor. Items are placeholders; there is no checkout.
+- Preview on the pull request only. Pointing j8slay.store at it is not done.
+
+## j8slay.net: "Network with me" (Dec 30, 2026)
+
+- j8slay.net is the bookings page. It uses `public/bookwithme/index.html`, now headed "Network with me", with links to YouTube and the songs page.
+- Still to do: point j8slay.net at it, add streaming platform links, and make the form send on Cloudflare (it still relies on Netlify).

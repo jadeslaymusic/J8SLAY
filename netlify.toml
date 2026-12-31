@@ -2,6 +2,13 @@
   command = "npm run build"
   publish = "dist"
 
+# Netlify has no booking function. Fail loudly there so a request is never silently lost.
+[[redirects]]
+  from = "/api/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
