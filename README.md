@@ -1,6 +1,6 @@
 # J8SLAY
 
-A React + Vite site built from the original J8SLAY celestial design: thirteen lightning rays, planet pages and a spinning Earth. Click the Earth three times quickly for the hidden Dream screen. A comet crosses at 3:33 a.m. Songs appear on rays and planets by their tags in `src/songData.ts`.
+A React + Vite site built from the original J8SLAY celestial design: thirteen lightning rays, planet pages and a spinning Earth. Click the Earth three times quickly for the hidden Dream screen. A comet crosses at 3:33 a.m. Songs stay hidden until a spin lands on a house, planet or constellation that holds one, going by their tags in `src/songData.ts`.
 
 ## Development
 
