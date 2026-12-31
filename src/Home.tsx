@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { songs, type Song } from "./songData"
 
 // The rocket plays Jade's own recording from the song list.
@@ -349,19 +349,7 @@ const constellations = [
   ...constellationArt[index],
   ...placement,
   angle: -90 + index * (360 / 13),
-  // Her own tags decide which songs live on each ray.
-  songs: songs.filter(
-    (song) => song.constellation === placement.sign,
-  ),
-  houseSongs: songs.filter(
-    (song) => !song.constellation && song.house === placement.house,
-  ),
 }))
-
-const songsFor = (track: { songs: Song[]; houseSongs: Song[] }) => [
-  ...track.songs,
-  ...track.houseSongs,
-]
 
 const houses = [
   "I",
@@ -378,23 +366,34 @@ const houses = [
   "XII",
 ]
 
-export default function Home({ go }: { go: (to: string) => void }) {
-  const link = (to: string) => ({
-    href: to,
-    onClick: (event: MouseEvent) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey) return
-      event.preventDefault()
-      go(to)
-    },
-  })
+type Spot = { name: string; label: string; songs: Song[] }
+
+// Her own tags decide which songs hide where.
+const spots: Spot[] = [
+  ...houses.map((house, index) => ({
+    name: `house-${house}`,
+    label: `HOUSE ${house}`,
+    songs: songs.filter((song) => song.house === index + 1),
+  })),
+  ...Object.keys(planetDetails).map((planet) => ({
+    name: planet,
+    label: planet.toUpperCase(),
+    songs: songs.filter((song) => song.planets.includes(planet)),
+  })),
+  ...constellations.map(({ sign }) => ({
+    name: sign,
+    label: sign.toUpperCase(),
+    songs: songs.filter((song) => song.constellation === sign),
+  })),
+]
+
+export default function Home() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  const [selected, setSelected] =
-    useState<typeof constellations[number] | null>(null)
   const [spinning, setSpinning] = useState(false)
   const [rotation, setRotation] = useState(0)
   const [ringTurn, setRingTurn] = useState(0)
-  const [landed, setLanded] = useState<number | null>(null)
-  const [prize, setPrize] = useState<{ house: number; song: Song } | null>(null)
+  const [landed, setLanded] = useState<Spot | null>(null)
+  const [prize, setPrize] = useState<{ label: string; song: Song } | null>(null)
   const [cometActive, setCometActive] = useState(false)
   const [selectedPlanet, setSelectedPlanet] = useState<string | null>(null)
   const [noteText, setNoteText] = useState("")
@@ -414,29 +413,25 @@ export default function Home({ go }: { go: (to: string) => void }) {
 
   // the page is taller than the screen, so start each new view at the top
   useEffect(() => {
-    if (selected || selectedPlanet || prize) window.scrollTo(0, 0)
-  }, [selected, selectedPlanet, prize])
+    if (selectedPlanet || prize) window.scrollTo(0, 0)
+  }, [selectedPlanet, prize])
 
   const spin = () => {
     if (spinning) return
-    // Land on a house. Some houses are hiding songs, some are empty.
-    const index = Math.floor(Math.random() * houses.length)
-    const hidden = songs.filter((song) => song.house === index + 1)
+    // Land anywhere. Some spots are hiding songs, some are empty.
+    const spot = spots[Math.floor(Math.random() * spots.length)]
     setSpinning(true)
     setLanded(null)
     setRotation((value) => value + 1080)
-    // turn the house ring so the landed house stops under the pointer
-    setRingTurn(
-      (value) => value + 720 + ((((90 - index * 30 - value) % 360) + 360) % 360),
-    )
+    setRingTurn((value) => value + 720)
     spinTimer.current = window.setTimeout(() => {
       setSpinning(false)
-      setLanded(index + 1)
-      if (!hidden.length) return
-      const song = hidden[Math.floor(Math.random() * hidden.length)]
+      setLanded(spot)
+      if (!spot.songs.length) return
+      const song = spot.songs[Math.floor(Math.random() * spot.songs.length)]
       spinTimer.current = window.setTimeout(
-        () => setPrize({ house: index + 1, song }),
-        700,
+        () => setPrize({ label: spot.label, song }),
+        900,
       )
     }, 1200)
   }
@@ -444,7 +439,6 @@ export default function Home({ go }: { go: (to: string) => void }) {
   const enterVoid = () => {
     window.clearTimeout(spinTimer.current)
     setSpinning(false)
-    setSelected(null)
     setPrize(null)
     setVoidPhase("falling")
   }
@@ -539,8 +533,7 @@ export default function Home({ go }: { go: (to: string) => void }) {
         <button
           className="wordmark"
           onClick={() => {
-            setSelected(null)
-            setSelectedPlanet(null)
+                    setSelectedPlanet(null)
           }}
         >
           JADE SLAY <span aria-label="Hikari, light">光</span>
@@ -549,8 +542,7 @@ export default function Home({ go }: { go: (to: string) => void }) {
         <button
           className="about-link"
           onClick={() => {
-            setSelected(null)
-            setSelectedPlanet(null)
+                    setSelectedPlanet(null)
           }}
         >
           CELESTIAL INDEX / 13
@@ -558,7 +550,7 @@ export default function Home({ go }: { go: (to: string) => void }) {
       </nav>
 
       <section
-        className={`home ${selected || selectedPlanet || prize ? "is-hidden" : ""}`}
+        className={`home ${selectedPlanet || prize ? "is-hidden" : ""}`}
       >
         <div className="intro">
           <p className="eyebrow">LP: J3W3L3Z · LIVE: J4M$</p>
@@ -571,10 +563,10 @@ export default function Home({ go }: { go: (to: string) => void }) {
         <div className="wheel-wrap">
           <div className="pointer" role="status">
             {landed === null
-              ? "LAND HERE"
-              : songs.some((song) => song.house === landed)
-                ? `HOUSE ${houses[landed - 1]} · YOU WON`
-                : `HOUSE ${houses[landed - 1]} · NOTHING HERE. SPIN AGAIN`}
+              ? "SPIN TO LAND"
+              : landed.songs.length
+                ? `${landed.label} · YOU WON`
+                : `${landed.label} · NOTHING HERE. SPIN AGAIN`}
           </div>
           <div className={`wheel ${spinning ? "is-spinning" : ""}`}>
             <div
@@ -589,7 +581,7 @@ export default function Home({ go }: { go: (to: string) => void }) {
             >
               {houses.map((house, index) => (
                 <span
-                  className={`house-marker ${landed === index + 1 ? "is-landed" : ""}`}
+                  className={`house-marker ${landed?.name === `house-${house}` ? "is-landed" : ""}`}
                   key={house}
                   style={
                     {
@@ -609,18 +601,8 @@ export default function Home({ go }: { go: (to: string) => void }) {
             >
               {constellations.map((track) => (
                 <div
-                  aria-label={`Open ${track.sign} in ${track.key}`}
-                  className="ray"
+                  className={`ray ${landed?.name === track.sign ? "is-landed" : ""}`}
                   key={track.sign}
-                  onClick={() => !spinning && setSelected(track)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault()
-                      if (!spinning) setSelected(track)
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
                   style={
                     { "--ray-angle": `${track.angle}deg` } as CSSProperties
                   }
@@ -695,7 +677,7 @@ export default function Home({ go }: { go: (to: string) => void }) {
                       }
                     >
                       <button
-                        className={`body body-${name.toLowerCase()}`}
+                        className={`body body-${name.toLowerCase()} ${landed?.name === name ? "is-landed" : ""}`}
                         title={`${name} · approximately ${details.degree}° ${track.sign} · House ${track.house}`}
                         aria-label={`Open ${name}: ${planetPortals[name].label}`}
                         onClick={() => setSelectedPlanet(name)}
@@ -742,44 +724,10 @@ export default function Home({ go }: { go: (to: string) => void }) {
         </div>
 
         <div className="home-footer">
-          <p>CLICK A RAY TO CHOOSE</p>
-          <p>OR CLICK THE EARTH TO SPIN</p>
+          <p>CLICK A PLANET TO VISIT</p>
+          <p>SPIN THE EARTH TO FIND A SONG</p>
           <p>D♭ ARIES ↔ G LIBRA · CIRCLE OF FIFTHS</p>
         </div>
-      </section>
-
-      <section className={`player-page ${selected ? "is-visible" : ""}`}>
-        {selected && (
-          <>
-            <button className="back" onClick={() => setSelected(null)}>
-              ← BACK TO EARTH
-            </button>
-            <div className="player-copy">
-              <p className="eyebrow">
-                {selected.sign} · KEY OF {selected.key}
-              </p>
-              <h2>{songsFor(selected)[0]?.title ?? "quiet for now"}</h2>
-              <p>
-                {songsFor(selected)[0]?.caption ??
-                  (songsFor(selected).length ? "" : "nothing landed here yet.")}
-              </p>
-              <SongLinks items={songsFor(selected).slice(1)} link={link} />
-            </div>
-            {songsFor(selected)[0] && (
-              <div className="video-frame">
-                <iframe
-                  src={`https://www.bandlab.com/embed/?id=${songsFor(selected)[0].embed}`}
-                  title={`Play ${songsFor(selected)[0].title}`}
-                  allow="autoplay"
-                />
-              </div>
-            )}
-            <p className="player-number">
-              {String(constellations.indexOf(selected) + 1).padStart(2, "0")} /
-              13
-            </p>
-          </>
-        )}
       </section>
 
       <section className={`player-page ${prize ? "is-visible" : ""}`}>
@@ -789,12 +737,11 @@ export default function Home({ go }: { go: (to: string) => void }) {
               ← BACK TO EARTH
             </button>
             <div className="player-copy">
-              <p className="eyebrow">HOUSE {houses[prize.house - 1]} · YOU WON</p>
+              <p className="eyebrow">{prize.label} · YOU WON</p>
               <h2>{prize.song.title}</h2>
               <p>congratulations, you found it.</p>
-              <a className="song-link" {...link(`/songs/${prize.song.slug}`)}>
-                open the song →
-              </a>
+              {prize.song.caption && <p>{prize.song.caption}</p>}
+              {prize.song.credit && <p>{prize.song.credit}</p>}
             </div>
             <div className="video-frame">
               <iframe
@@ -834,12 +781,6 @@ export default function Home({ go }: { go: (to: string) => void }) {
             </header>
 
             <div className="portal-content">
-              <SongLinks
-                items={songs.filter((song) =>
-                  song.planets.includes(selectedPlanet),
-                )}
-                link={link}
-              />
               {selectedPlanet === "Neptune" && (
                 <p className="portal-empty">photos coming soon.</p>
               )}
@@ -883,14 +824,10 @@ export default function Home({ go }: { go: (to: string) => void }) {
                         <>
                           <span>0{index + 1}</span>
                           {item}
-                          <small>{item === "MUSIC" ? "ENTER ARCHIVE →" : "COMING SOON"}</small>
+                          <small>{item === "MUSIC" ? "SPIN TO FIND IT" : "COMING SOON"}</small>
                         </>
                       )
-                      return item === "MUSIC" ? (
-                        <a key={item} {...link("/songs")}>{inner}</a>
-                      ) : (
-                        <div key={item}>{inner}</div>
-                      )
+                      return <div key={item}>{inner}</div>
                     },
                   )}
                 </div>
@@ -1070,26 +1007,5 @@ export default function Home({ go }: { go: (to: string) => void }) {
         </button>
       </section>
     </main>
-  )
-}
-
-function SongLinks({
-  items,
-  link,
-}: {
-  items: Song[]
-  link: (to: string) => { href: string; onClick: (event: MouseEvent) => void }
-}) {
-  if (!items.length) return null
-  return (
-    <ul className="song-links">
-      {items.map((song) => (
-        <li key={song.slug}>
-          <a className="song-link" {...link(`/songs/${song.slug}`)}>
-            {song.title} →
-          </a>
-        </li>
-      ))}
-    </ul>
   )
 }

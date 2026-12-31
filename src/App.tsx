@@ -14,6 +14,6 @@ export default function App() {
     setPath(to);
     window.scrollTo(0, 0);
   }
-  return /^\/songs(\/|$)/.test(path) ? <Songs path={path} go={go} /> : <Home go={go} />;
+  return /^\/songs(\/|$)/.test(path) ? <Songs path={path} go={go} /> : <Home />;
 }
 
