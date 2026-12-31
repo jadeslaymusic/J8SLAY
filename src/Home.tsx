@@ -539,14 +539,17 @@ export default function Home() {
           JADE SLAY <span aria-label="Hikari, light">光</span>
         </button>
         <p className="nav-center">ROCK-SCHOOL · ALCHEMY · SONICS</p>
-        <button
-          className="about-link"
-          onClick={() => {
-                    setSelectedPlanet(null)
-          }}
-        >
-          CELESTIAL INDEX / 13
-        </button>
+        <div className="nav-right">
+          <a className="about-link" href="/playlists">PLAYLISTS</a>
+          <button
+            className="about-link"
+            onClick={() => {
+                      setSelectedPlanet(null)
+            }}
+          >
+            CELESTIAL INDEX / 13
+          </button>
+        </div>
       </nav>
 
       <section

@@ -37,6 +37,9 @@ button:disabled{opacity:.6}
 .switch input:focus-visible+span{outline:3px solid var(--ink)}
 .hp{position:absolute;left:-9999px}
 .find{display:flex;justify-content:center;gap:10px;margin:10px 0}
+.juke{text-align:center;margin:0 0 14px}
+.juke button{width:auto;margin:0;background:none;color:var(--cream);border:1px solid var(--cream);border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer}
+.juke iframe{width:100%;border:0;border-radius:12px;margin-top:10px}
 .find a{color:var(--cream);border:1px solid var(--cream);border-radius:999px;padding:8px 16px;text-decoration:none;font-size:14px}
 .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 18px;width:max-content;min-height:44px;color:var(--cream);text-decoration:none;font-weight:800;letter-spacing:.18em;font-size:15px}
 .brand img{width:34px;height:34px;display:block}
@@ -45,7 +48,8 @@ button:disabled{opacity:.6}
 <body>
 <div class="wrap">
 <a class="brand" href="/" aria-label="Jade Slay, go to j8slay.org"><img src="/favicon.svg" alt="">JADE SLAY</a>
-<header><h1>Network with me</h1><nav class="find" aria-label="Find me"><a href="https://www.youtube.com/channel/UC93ref9rCuViMHB2CkOBriQ" target="_blank" rel="noreferrer">YouTube</a><a href="/songs">My songs</a></nav><p>Book DJ Raunchy Cabeara, the California Sun Bearer · $1 a minute · Sending this is an inquiry, not a charge</p></header>
+<header><h1>Network with me</h1><nav class="find" aria-label="Find me"><a href="https://www.youtube.com/channel/UC93ref9rCuViMHB2CkOBriQ" target="_blank" rel="noreferrer">YouTube</a><a href="/songs">My songs</a><a href="/playlists">Playlists</a></nav><p>Book DJ Raunchy Cabeara, the California Sun Bearer · $1 a minute · Sending this is an inquiry, not a charge</p></header>
+<div class="juke"><button type="button" id="juke">Play the jukebox</button><iframe id="player" title="Spotify playlist player" height="152" allow="autoplay; encrypted-media" hidden></iframe></div>
 <div class="count" id="count" aria-live="polite"></div>
 <form id="f" name="booking-request" method="POST" action="/api/booking" novalidate>
 <input type="hidden" name="set_length_minutes" id="len">
@@ -66,6 +70,24 @@ button:disabled{opacity:.6}
 <div class="card" id="done" hidden><div><h2 tabindex="-1">Inquiry sent</h2><p>Thank you. We'll be in touch to confirm. Nothing has been booked or charged.</p></div></div>
 </form>
 </div>
+<script>
+// Jukebox: nothing loads from Spotify until the visitor presses the button.
+(() => {
+const button = document.getElementById('juke'), player = document.getElementById('player');
+let lists, last;
+button.addEventListener('click', async () => {
+try {
+lists ??= await (await fetch('/playlists.json')).json();
+let next;
+do next = lists[Math.floor(Math.random() * lists.length)]; while (next === last && lists.length > 1);
+last = next;
+player.src = 'https://open.spotify.com/embed/playlist/' + new URL(next.url).pathname.split('/').pop();
+player.hidden = false;
+button.textContent = 'Play another playlist';
+} catch { button.textContent = 'Could not load. Try again'; }
+});
+})();
+</script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
